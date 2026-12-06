@@ -1,0 +1,23 @@
+{
+  "fps": 24,
+  "clips": {
+    "aerial": {
+      "frames": 94,
+      "width": 1920,
+      "height": 1080,
+      "duration": 3.92
+    },
+    "interior": {
+      "frames": 94,
+      "width": 1920,
+      "height": 1080,
+      "duration": 3.92
+    },
+    "balcony": {
+      "frames": 94,
+      "width": 1920,
+      "height": 1080,
+      "duration": 3.92
+    }
+  }
+}
