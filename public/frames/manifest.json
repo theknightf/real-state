@@ -1,23 +1,35 @@
 {
-  "fps": 24,
+  "fps": 60,
+  "source": {
+    "file": "raw/tour.mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "frames": 361,
+    "upscaled": true
+  },
   "clips": {
-    "aerial": {
-      "frames": 94,
+    "tour": {
+      "frames": 892,
       "width": 1920,
       "height": 1080,
-      "duration": 3.92
+      "duration": 14.866666666666667
+    }
+  },
+  "sets": {
+    "hd": {
+      "ext": "avif",
+      "stride": 1,
+      "frames": 892,
+      "width": 1920,
+      "bytes": 83288298
     },
-    "interior": {
-      "frames": 94,
-      "width": 1920,
-      "height": 1080,
-      "duration": 3.92
-    },
-    "balcony": {
-      "frames": 94,
-      "width": 1920,
-      "height": 1080,
-      "duration": 3.92
+    "sd": {
+      "ext": "webp",
+      "stride": 2,
+      "frames": 446,
+      "width": 960,
+      "bytes": 31310666
     }
   }
 }

@@ -1,0 +1,18 @@
+// Quick mobile check: landing + balcony panel screenshots → screenshots/check-*.png
+import { chromium } from 'playwright'
+const b = await chromium.launch({ channel: 'msedge' }).catch(() => chromium.launch())
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 })
+const p = await ctx.newPage()
+const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m => m.type() === 'error' && errs.push(m.text()))
+await p.goto((process.argv[2] ?? 'http://localhost:5173/') + '?perf')
+await p.waitForFunction(() => window.__olea?.useStore.getState().mode === 'landing', null, { timeout: 120000 })
+await p.waitForTimeout(2500)
+await p.screenshot({ path: 'screenshots/check-mobile-landing.png' })
+await p.getByTestId('hotspot').click({ force: true })
+await p.waitForFunction(() => window.__olea.useStore.getState().mode === 'tour', null, { timeout: 30000 })
+await p.locator('button[data-chapter="balcony"]').click()
+await p.waitForFunction(() => window.__olea.useStore.getState().balcony, null, { timeout: 20000 })
+await p.waitForTimeout(2000)
+await p.screenshot({ path: 'screenshots/check-mobile-balcony.png' })
+console.log(errs.join('\n') || 'no errors')
+await b.close()
